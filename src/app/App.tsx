@@ -1,18 +1,18 @@
 import { useState, useEffect, useRef } from "react";
-import { 
-  ArrowUpRight, 
-  Menu, 
-  X, 
-  ChevronRight, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  ExternalLink, 
-  Code2, 
-  Smartphone, 
-  ShoppingCart, 
-  Globe, 
-  Calendar, 
+import {
+  ArrowUpRight,
+  Menu,
+  X,
+  ChevronRight,
+  Mail,
+  Phone,
+  MapPin,
+  ExternalLink,
+  Code2,
+  Smartphone,
+  ShoppingCart,
+  Globe,
+  Calendar,
   LayoutDashboard,
   CheckCircle2,
   Sparkles,
@@ -106,7 +106,7 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     number: "01",
-    title: "FlowDesk",
+    title: "Y-Lync",
     category: "SaaS Product",
     description: "A project management SaaS with real-time collaboration, Kanban boards, and AI-assisted task prioritization for remote teams.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop&auto=format",
@@ -128,7 +128,7 @@ const PROJECTS: Project[] = [
   },
   {
     number: "02",
-    title: "Maison Culinaire",
+    title: "Vishakan's IAS Academy",
     category: "Restaurant Site",
     description: "A fine-dining restaurant's digital presence with an immersive menu experience, online reservations, and integrated ordering.",
     image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=500&fit=crop&auto=format",
@@ -150,7 +150,7 @@ const PROJECTS: Project[] = [
   },
   {
     number: "03",
-    title: "Vault Commerce",
+    title: "Tanni Dabba",
     category: "E-commerce Platform",
     description: "A high-performance e-commerce platform for a fashion brand, featuring 3D product previews and hyper-fast checkout flow.",
     image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=500&fit=crop&auto=format",
@@ -172,7 +172,29 @@ const PROJECTS: Project[] = [
   },
   {
     number: "04",
-    title: "StayEase",
+    title: "Red Fresh",
+    category: "E-commerce Platform",
+    description: "A high-performance e-commerce platform for a fashion brand, featuring 3D product previews and hyper-fast checkout flow.",
+    image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=500&fit=crop&auto=format",
+    tags: ["E-commerce", "Shopify", "Stripe"],
+    year: "2025",
+    caseStudy: {
+      client: "Vault Apparel Co.",
+      duration: "2.5 Months",
+      role: "E-commerce Architecture & Headless Frontend",
+      challenge: "Slow checkout load times and poor product interaction led to high shopping cart abandonment on mobile devices.",
+      solution: "Built a headless Shopify storefront with sub-second page loads, instant search filtering, 3D interactive fit modeling, and one-click Apple Pay checkout.",
+      results: [
+        "+40% increase in checkout conversion rate",
+        "<800ms average page load speed worldwide",
+        "+28% higher average order value (AOV)"
+      ],
+      techStack: ["Shopify Storefront API", "React", "Three.js", "Tailwind CSS", "Stripe"]
+    }
+  },
+  {
+    number: "05",
+    title: "Welsh Sports Association",
     category: "Booking System",
     description: "A hotel chain booking system handling 500+ rooms across 8 properties, with dynamic pricing and guest management dashboard.",
     image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop&auto=format",
@@ -255,12 +277,12 @@ function GlowOrb({ className }: { className?: string }) {
   );
 }
 
-function Logo({ 
-  size = "md", 
+function Logo({
+  size = "md",
   layout = "horizontal",
-  className = "" 
-}: { 
-  size?: "sm" | "md" | "lg"; 
+  className = ""
+}: {
+  size?: "sm" | "md" | "lg";
   layout?: "horizontal" | "stacked";
   className?: string;
 }) {
@@ -273,10 +295,9 @@ function Logo({
   const { width, height, text } = iconSizes[size] || iconSizes.md;
 
   return (
-    <div 
-      className={`flex ${
-        layout === "stacked" ? "flex-col items-center text-center gap-2" : "items-center gap-2.5"
-      } select-none group ${className}`}
+    <div
+      className={`flex ${layout === "stacked" ? "flex-col items-center text-center gap-2" : "items-center gap-2.5"
+        } select-none group ${className}`}
     >
       <div className="relative flex items-center justify-center flex-shrink-0">
         <svg
@@ -370,11 +391,10 @@ export default function App() {
     >
       {/* NAVBAR */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
-          scrolled
-            ? "bg-[#07070F]/90 border-white/10 shadow-xl shadow-black/50 backdrop-blur-xl py-3.5"
-            : "bg-[#07070F]/70 border-white/5 backdrop-blur-md py-4"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${scrolled
+          ? "bg-[#07070F]/90 border-white/10 shadow-xl shadow-black/50 backdrop-blur-xl py-3.5"
+          : "bg-[#07070F]/70 border-white/5 backdrop-blur-md py-4"
+          }`}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           <a
@@ -393,9 +413,8 @@ export default function App() {
                 <button
                   key={link.label}
                   onClick={() => scrollTo(link.href)}
-                  className={`text-sm transition-all duration-200 relative py-1 ${
-                    isActive ? "text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
-                  }`}
+                  className={`text-sm transition-all duration-200 relative py-1 ${isActive ? "text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
+                    }`}
                 >
                   {link.label}
                   {isActive && (
@@ -667,11 +686,10 @@ export default function App() {
               <button
                 key={p.number}
                 onClick={() => setActiveProject(i)}
-                className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap flex items-center gap-2 ${
-                  activeProject === i
-                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                }`}
+                className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap flex items-center gap-2 ${activeProject === i
+                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                  }`}
               >
                 <span className="font-mono text-xs opacity-75">{p.number}</span>
                 {p.title}
@@ -742,11 +760,11 @@ export default function App() {
                     </div>
                   </div>
                   <div className="pt-6 border-t border-border/60 flex items-center justify-between">
-                    <button 
+                    <button
                       onClick={() => openCaseStudy(project)}
                       className="flex items-center gap-2 text-sm text-primary hover:text-accent transition-colors font-semibold group"
                     >
-                      View Case Study 
+                      View Case Study
                       <ExternalLink size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </button>
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -977,9 +995,9 @@ export default function App() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-auto">
                 {[
-                  "Direct developer access", 
-                  "Clean, documented code", 
-                  "Post-launch support", 
+                  "Direct developer access",
+                  "Clean, documented code",
+                  "Post-launch support",
                   "Transparent milestone pricing"
                 ].map((point) => (
                   <div key={point} className="flex items-center gap-3 text-sm text-foreground bg-secondary/50 px-4 py-3 rounded-lg border border-white/5">
@@ -1038,8 +1056,8 @@ export default function App() {
                     </span>
                   </div>
                 </a>
-                <a 
-                  href="tel:+919876543210" 
+                <a
+                  href="tel:+919876543210"
                   className="flex items-center gap-4 group p-3 -ml-3 rounded-xl hover:bg-secondary/40 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
